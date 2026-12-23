@@ -9,6 +9,7 @@ use crate::{
         ArmError, ArmProbeInterface, DapAccess, FullyQualifiedApAddress, Pins,
         ap::{AccessPortError, AccessPortType, ApRegister, GenericAp, IDR},
         core::armv8m::{Aircr, Demcr, Dhcsr},
+        core::cortex_m::{Dcrdr, Dcrsr},
         dp::{Abort, Ctrl, DPIDR, DpAccess, DpAddress, DpRegister, SelectV1},
         memory::ArmMemoryInterface,
         sequences::ArmDebugSequence,
@@ -408,6 +409,10 @@ pub enum MIMXRTFamily {
 
     /// MIMXRT6xxS Variants
     MIMXRT6,
+
+    /// RW610 and RW612. Their boot ROM follows the same debug protocol as the
+    /// MIMXRT5xxS, with the DebugMailbox on another access port.
+    RW61x,
 }
 
 impl MIMXRT5xxS {
@@ -416,6 +421,9 @@ impl MIMXRT5xxS {
     const SYSTEM_STICK_CALIB_ADDR: u32 = 0x50002034;
     const FLEXSPI_NOR_FLASH_HEADER_ADDR: u64 = 0x08000400;
     const FLEXSPI_NOR_FLASH_HEADER_MAGIC: u32 = 0x42464346;
+
+    /// PMU SYS_RST_EN on the RW61x: which requests may reset the system.
+    const RW61X_PMU_SYS_RST_EN: u64 = 0x4003_1008;
 
     /// Create a sequence handle for the MIMXRT5xxS.
     pub fn create(family: MIMXRTFamily) -> Arc<dyn ArmDebugSequence> {
@@ -485,6 +493,27 @@ impl MIMXRT5xxS {
         probe.write_word_32(Self::DWT_COMP0, 0x0).await?;
         probe.write_word_32(Self::DWT_FUNCTION0, 0x0).await?;
         probe.flush().await?;
+
+        if self.family == MIMXRTFamily::RW61x {
+            // The core stops inside the boot ROM. Clear what it left in XPSR (IT/ICI)
+            // and MSPLIM, either of which can fault code that is started from here.
+            for (value, register) in [(0x0100_0000, 0x10), (0x0000_0000, 0x1c)] {
+                probe
+                    .write_word_32(Dcrdr::get_mmio_address(), value)
+                    .await?;
+                let mut dcrsr = Dcrsr(0);
+                dcrsr.set_regwnr(true);
+                dcrsr.set_regsel(register);
+                probe
+                    .write_word_32(Dcrsr::get_mmio_address(), dcrsr.into())
+                    .await?;
+            }
+            probe.flush().await?;
+
+            // Unlike on the MIMXRT5xxS, the flash is not mapped yet where the ROM
+            // stops, and the check below would fault.
+            return Ok(());
+        }
         tracing::trace!("cleared data watchpoint for MIMXRT5xxS reset");
 
         // As a heuristic for whether startup seems to have succeeded, we'll
@@ -513,7 +542,9 @@ impl MIMXRT5xxS {
     }
 
     async fn reset_flash(&self, interface: &mut dyn ArmMemoryInterface) -> Result<(), ArmError> {
-        if self.family == MIMXRTFamily::MIMXRT5 {
+        if self.family == MIMXRTFamily::RW61x {
+            // The CMSIS-Pack resets no flash on these.
+        } else if self.family == MIMXRTFamily::MIMXRT5 {
             tracing::trace!("MIMXRT595S-EVK FlexSPI flash reset (pulse PIO4_5)");
 
             // FIXME: We do this by twiddling PIO4_5, which is where the flash
@@ -584,7 +615,11 @@ impl MIMXRT5xxS {
 
         tracing::debug!("enabling MIMXRT5xxS DebugMailbox");
 
-        let ap_addr = &FullyQualifiedApAddress::v1_with_dp(dp, 2);
+        let mailbox_ap = match self.family {
+            MIMXRTFamily::MIMXRT5 | MIMXRTFamily::MIMXRT6 => 2,
+            MIMXRTFamily::RW61x => 3,
+        };
+        let ap_addr = &FullyQualifiedApAddress::v1_with_dp(dp, mailbox_ap);
 
         // CMSIS Pack implementation reads APIDR and DPIDR and passes each
         // to the "Message" function, but otherwise does nothing with those
@@ -719,6 +754,18 @@ impl ArmDebugSequence for MIMXRT5xxS {
         probe.flush().await?;
         tracing::trace!("set data watchpoint for MIMXRT5xxS reset");
 
+        if self.family == MIMXRTFamily::RW61x {
+            // Let SYSRESETREQ from the core reset the system.
+            probe.write_word_32(Self::RW61X_PMU_SYS_RST_EN, 0x1).await?;
+            probe.flush().await?;
+        }
+
+        let ap = probe.fully_qualified_address();
+        let csw = probe
+            .get_dap_access()?
+            .read_raw_ap_register(&ap, 0x0)
+            .await?;
+
         // Execute SYSRESETREQ via AIRCR
         let mut aircr = Aircr(0);
         aircr.set_sysresetreq(true);
@@ -733,7 +780,20 @@ impl ArmDebugSequence for MIMXRT5xxS {
 
         tracing::trace!("MIMXRT5xxS reset system was successful; waiting for halt after reset");
 
-        self.wait_for_stop_after_reset(probe).await
+        self.wait_for_stop_after_reset(probe).await?;
+
+        if self.family == MIMXRTFamily::RW61x {
+            // The reset also returns the AP's CSW to non-secure transfers, which the
+            // RW61x refuses for everything but the core's own registers until firmware
+            // opens it up. Our cached copy of the CSW still says secure, so nothing
+            // else would write it again.
+            probe
+                .get_dap_access()?
+                .write_raw_ap_register(&ap, 0x0, csw)
+                .await?;
+        }
+
+        Ok(())
     }
 
     async fn reset_hardware_deassert(
