@@ -1,9 +1,7 @@
 //! PPCA acquisition for PSOC C3 x7/x8 devices.
 
-use std::{
-    thread,
-    time::{Duration, Instant},
-};
+use crate::platform::{Instant, thread};
+use std::time::Duration;
 
 use probe_rs_target::Chip;
 

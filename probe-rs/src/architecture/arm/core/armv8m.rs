@@ -14,6 +14,7 @@ use super::{
     },
 };
 use crate::core::{CommonCoreState, CoreDriver};
+use crate::platform::Instant;
 use crate::{
     Architecture, BreakpointCause, CoreInformation, CoreInterface, CoreRegister, CoreStatus,
     CoreType, HaltReason, InstructionSet, MemoryInterface, MemoryMappedRegister,
@@ -26,11 +27,7 @@ use crate::{
     memory::{CoreMemoryInterface, valid_32bit_address},
 };
 use bitfield::bitfield;
-use std::{
-    mem::size_of,
-    sync::Arc,
-    time::{Duration, Instant},
-};
+use std::{mem::size_of, sync::Arc, time::Duration};
 
 /// The state of a core that can be used to persist core state across calls to multiple different cores.
 pub struct Armv8m<'probe> {
@@ -124,7 +121,7 @@ impl<'probe> Armv8m<'probe> {
             }
             expect_halt = false;
             // Wait a bit before polling again.
-            std::thread::sleep(Duration::from_millis(1));
+            crate::platform::thread::sleep(Duration::from_millis(1));
         }
     }
 

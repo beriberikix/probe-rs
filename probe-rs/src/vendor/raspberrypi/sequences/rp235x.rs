@@ -154,7 +154,7 @@ impl ArmDebugSequence for Rp235x {
         cortex_m_reset_system(core)?;
 
         // Wait for the bootrom to run.
-        std::thread::sleep(BOOTROM_STARTUP_TIME);
+        crate::platform::thread::sleep(BOOTROM_STARTUP_TIME);
 
         // If we were set to catch the reset before, set it up again.
         if should_catch_reset {

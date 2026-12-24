@@ -5,9 +5,10 @@
 //! The host runs the same signature over the data it expects and compares one 128-bit
 //! value.
 
+use crate::platform::Instant;
 use std::fmt::Debug;
 use std::ops::Range;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 use crate::config::{MemoryRange, NvmRegion};
 use crate::flashing::{

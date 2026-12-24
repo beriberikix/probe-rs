@@ -17,9 +17,10 @@
 //! (`tools/keil/low_power_mode_patch/*.pdsc` `DebugPortStart` sequences, cross-checked against
 //! `tools/iar/low_power_mode_patch/*.dmac` `_InhibitSleepForceActive()`).
 
+use crate::platform::Instant;
+use crate::platform::thread;
 use std::sync::Arc;
-use std::thread;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 use crate::MemoryMappedRegister;
 use crate::architecture::arm::ap::{AddressIncrement, ApRegister, CSW, DRW, DataSize, IDR, TAR};

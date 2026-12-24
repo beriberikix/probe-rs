@@ -1,9 +1,10 @@
 //! Board GPIO wiring. Supports the target reset line and an activity LED, opt-in by USB identity
 //! or by the driver settings.
 
+use crate::platform::Instant;
+use crate::platform::thread::sleep;
 use std::num::NonZeroU8;
-use std::thread::sleep;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 use nusb::{DeviceInfo, MaybeFuture};
 

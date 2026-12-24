@@ -1,5 +1,6 @@
 //! Serial ports to the target, for example the CDC-ACM port of a debug probe.
 
+use crate::platform::{Instant, thread::JoinHandle};
 use std::{
     collections::VecDeque,
     fmt,
@@ -9,8 +10,7 @@ use std::{
         Arc,
         atomic::{AtomicBool, AtomicU64, Ordering},
     },
-    thread::JoinHandle,
-    time::{Duration, Instant},
+    time::Duration,
 };
 
 use parking_lot::{Condvar, Mutex};
@@ -430,7 +430,7 @@ fn wait_for_port(
             if shared.stop.load(Ordering::Relaxed) {
                 return None;
             }
-            std::thread::sleep(READ_TIMEOUT);
+            crate::platform::thread::sleep(READ_TIMEOUT);
         }
         if let Ok(ports) = open_port(selector, settings) {
             return Some(ports);

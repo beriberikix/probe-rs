@@ -2,6 +2,7 @@
 
 use super::{CortexMState, Dfsr};
 use crate::memory::{Operation, OperationKind};
+use crate::platform::Instant;
 use crate::{
     CoreInterface, CoreStatus, Error, MemoryMappedRegister,
     architecture::arm::{ArmError, memory::ArmMemoryInterface},
@@ -10,7 +11,7 @@ use crate::{
     semihosting::SemihostingCommand,
     semihosting::decode_semihosting_syscall,
 };
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 memory_mapped_bitfield_register! {
     pub struct Vtor(pub u32);

@@ -7,9 +7,10 @@
 //!
 //! A TCP probe is selected by its address, for example `--probe tcp://cmsis-dap@192.168.1.50:4441`.
 
+use crate::platform::Instant;
 use std::io::{self, ErrorKind, Read, Write};
 use std::net::{SocketAddr, TcpStream, ToSocketAddrs};
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 /// The driver name in a `tcp://` selector.
 pub(crate) const DRIVER: &str = "cmsis-dap";
@@ -151,8 +152,8 @@ fn resolve(address: &str) -> io::Result<Vec<SocketAddr>> {
 #[cfg(test)]
 mod test {
     use super::*;
+    use crate::platform::thread;
     use std::net::TcpListener;
-    use std::thread;
 
     /// Accept one connection on a loopback port and hand it to `serve`.
     fn server(

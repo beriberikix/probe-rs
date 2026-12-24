@@ -3,11 +3,12 @@
 //! The DTM is responsible for access to the debug module.
 //! Currently, only JTAG is supported.
 
+use crate::platform::Instant;
 use bitfield::bitfield;
 use bitvec::field::BitField;
 use bitvec::slice::BitSlice;
 use bitvec::store::BitStore;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 use crate::architecture::riscv::communication_interface::{
     RiscvCommunicationInterface, RiscvDebugInterfaceState, RiscvError, RiscvInterfaceBuilder,

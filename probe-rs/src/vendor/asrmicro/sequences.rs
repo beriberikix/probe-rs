@@ -14,11 +14,8 @@
 //! transfers. To recover such targets, `debug_device_unlock` polls for an
 //! awake window (duty-cycled firmware surfaces brief windows on its own).
 
-use std::{
-    sync::Arc,
-    thread,
-    time::{Duration, Instant},
-};
+use crate::platform::{Instant, thread};
+use std::{sync::Arc, time::Duration};
 
 use probe_rs_target::CoreType;
 
@@ -344,7 +341,7 @@ fn efc_wait_done(memory: &mut dyn ArmMemoryInterface) -> Result<(), ArmError> {
         if start.elapsed() >= Duration::from_secs(2) {
             return Err(ArmError::Timeout);
         }
-        std::thread::sleep(Duration::from_millis(1));
+        crate::platform::thread::sleep(Duration::from_millis(1));
     }
 }
 
@@ -445,7 +442,7 @@ fn halt_core(memory: &mut dyn ArmMemoryInterface) -> Result<(), ArmError> {
         if start.elapsed() >= Duration::from_millis(500) {
             return Err(ArmError::Timeout);
         }
-        std::thread::sleep(Duration::from_millis(5));
+        crate::platform::thread::sleep(Duration::from_millis(5));
     }
 }
 

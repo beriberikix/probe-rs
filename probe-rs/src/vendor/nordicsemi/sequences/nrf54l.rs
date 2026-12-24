@@ -1,8 +1,6 @@
 //! Sequences for the nRF54L family of devices.
-use std::{
-    sync::Arc,
-    time::{Duration, Instant},
-};
+use crate::platform::Instant;
+use std::{sync::Arc, time::Duration};
 
 use crate::{
     architecture::arm::{
@@ -80,7 +78,7 @@ impl ArmDebugSequence for Nrf54L {
                     break erase_all_status;
                 }
 
-                std::thread::sleep(Duration::from_millis(1));
+                crate::platform::thread::sleep(Duration::from_millis(1));
 
                 if start.elapsed().as_secs() > 5 {
                     return Err(ArmError::Timeout);

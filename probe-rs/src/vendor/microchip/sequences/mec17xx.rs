@@ -1,6 +1,7 @@
 //! Sequences for MEC172x target families
 
 use crate::architecture::arm::armv7m::Demcr;
+use crate::platform::Instant;
 use crate::{
     MemoryMappedRegister,
     architecture::arm::{
@@ -11,10 +12,7 @@ use crate::{
     },
 };
 use probe_rs_target::CoreType;
-use std::{
-    sync::Arc,
-    time::{Duration, Instant},
-};
+use std::{sync::Arc, time::Duration};
 
 /// Marker struct indicating initialization sequencing for Microchip MEC172x family of parts
 #[derive(Debug)]
@@ -43,7 +41,7 @@ impl Mec172x {
                 tracing::debug!("Exceeded timeout while waiting for the core to {action}");
                 return Err(ArmError::Timeout);
             }
-            std::thread::sleep(Duration::from_millis(1));
+            crate::platform::thread::sleep(Duration::from_millis(1));
         }
 
         Ok(())
@@ -80,7 +78,7 @@ impl Mec172x {
                 return Err(ArmError::Timeout);
             }
 
-            std::thread::sleep(Duration::from_millis(1));
+            crate::platform::thread::sleep(Duration::from_millis(1));
         }
     }
 }

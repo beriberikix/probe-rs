@@ -1,10 +1,7 @@
 //! Sequences for NXP MCX chips.
 
-use std::{
-    sync::Arc,
-    thread,
-    time::{Duration, Instant},
-};
+use crate::platform::{Instant, thread};
+use std::{sync::Arc, time::Duration};
 
 use bitfield::BitMut;
 use debugmailbox::{DMCSW, DMREQUEST, DMRETURN};

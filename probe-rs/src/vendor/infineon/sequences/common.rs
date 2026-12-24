@@ -1,10 +1,7 @@
 //! Helpers shared by the PSOC C3 and PSOC Edge debug sequences.
 
-use std::{
-    error::Error,
-    thread,
-    time::{Duration, Instant},
-};
+use crate::platform::{Instant, thread};
+use std::{error::Error, time::Duration};
 
 use crate::MemoryMappedRegister;
 use crate::architecture::arm::{

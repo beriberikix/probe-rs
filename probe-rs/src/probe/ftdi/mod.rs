@@ -1,4 +1,5 @@
 //! FTDI-based debug probes.
+use crate::platform::Instant;
 use crate::{
     architecture::{
         arm::{
@@ -31,7 +32,7 @@ use serde::{Deserialize, Serialize};
 use std::{
     io::{Read, Write},
     sync::Arc,
-    time::{Duration, Instant},
+    time::Duration,
 };
 
 mod command_compacter;
@@ -559,7 +560,7 @@ impl DebugProbe for FtdiProbe {
 
     fn target_reset(&mut self) -> Result<(), DebugProbeError> {
         self.set_uart_reset(true)?;
-        std::thread::sleep(UART_RESET_PULSE);
+        crate::platform::thread::sleep(UART_RESET_PULSE);
         self.set_uart_reset(false)
     }
 
@@ -868,7 +869,7 @@ fn get_device_info(device: &DeviceInfo) -> Option<ProbeListItem> {
                     serial_number: device.serial_number().map(|s| s.to_string()),
                     is_hid_interface: false,
                     interface: None,
-                    usb_location: Some((device.bus_id().to_string(), device.device_address())),
+                    usb_location: crate::probe::usb_util::usb_location(device),
                 }),
                 probe_factory: &FtdiProbeFactory,
             },

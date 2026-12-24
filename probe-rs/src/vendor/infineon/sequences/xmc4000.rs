@@ -4,10 +4,11 @@ use crate::architecture::arm::armv7m::{Aircr, Dhcsr, FpCtrl, FpRev1CompX, FpRev2
 use crate::architecture::arm::memory::ArmMemoryInterface;
 use crate::architecture::arm::sequences::{ArmDebugSequence, ArmDebugSequenceError};
 use crate::architecture::arm::{ArmDebugInterface, ArmError, FullyQualifiedApAddress};
+use crate::platform::Instant;
+use crate::platform::thread;
 use std::sync::Arc;
 use std::sync::Mutex;
-use std::thread;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 use crate::architecture::arm::traits::DebugPortWire;
 use crate::{MemoryMappedRegister, probe::DebugProbeError};

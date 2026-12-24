@@ -8,9 +8,10 @@ use crate::architecture::arm::sequences::{
 };
 use crate::architecture::arm::{ArmDebugInterface, ArmError, DapAccess, FullyQualifiedApAddress};
 use crate::core::MemoryMappedRegister;
+use crate::platform::Instant;
 use crate::session::MissingPermissions;
 use std::sync::Arc;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 /// The sequence handle for the MKL82 family.
 #[derive(Debug)]

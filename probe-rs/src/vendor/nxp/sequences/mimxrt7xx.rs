@@ -3,11 +3,8 @@
 //! Derived from the debug description NXP ships for the family, cross-checked against the
 //! Armv8-M Architecture Reference Manual and against what the silicon actually does.
 
-use std::{
-    sync::Arc,
-    thread,
-    time::{Duration, Instant},
-};
+use crate::platform::{Instant, thread};
+use std::{sync::Arc, time::Duration};
 
 use bitfield::bitfield;
 use probe_rs_target::CoreType;

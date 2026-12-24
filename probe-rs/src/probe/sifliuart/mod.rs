@@ -11,6 +11,7 @@ mod arm;
 use crate::Error;
 use crate::architecture::arm::sequences::ArmDebugSequence;
 use crate::architecture::arm::{ArmDebugInterface, ArmError};
+use crate::platform::Instant;
 use crate::probe::sifliuart::arm::SifliUartArmDebug;
 use crate::probe::usb_util::{UsbSerialPort, list_usb_devices, usb_serial_ports};
 use crate::probe::{
@@ -21,7 +22,7 @@ use crate::probe::{
 use serialport::SerialPort;
 use std::io::{BufReader, BufWriter, Read, Write};
 use std::sync::Arc;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 use std::{env, fmt};
 
 const START_WORD: [u8; 2] = [0x7E, 0x79];

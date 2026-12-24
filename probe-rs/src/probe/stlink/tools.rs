@@ -35,7 +35,7 @@ pub(super) fn list_stlink_devices() -> Vec<ProbeListItem> {
                     serial_number: read_serial_number(&device),
                     is_hid_interface: false,
                     interface: None,
-                    usb_location: Some((device.bus_id().to_string(), device.device_address())),
+                    usb_location: crate::probe::usb_util::usb_location(&device),
                 }),
                 probe_factory: &StLinkFactory,
             };

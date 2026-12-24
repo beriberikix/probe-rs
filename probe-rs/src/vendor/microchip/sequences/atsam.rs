@@ -1,5 +1,6 @@
 //! Sequences for ATSAM D1x/D2x/DAx/D5x/E5x target families
 
+use crate::platform::{Instant, thread};
 use crate::{
     MemoryMappedRegister, Permissions,
     architecture::arm::{
@@ -15,11 +16,7 @@ use crate::{
 };
 use bitfield::bitfield;
 use probe_rs_target::CoreType;
-use std::{
-    sync::Arc,
-    thread,
-    time::{Duration, Instant},
-};
+use std::{sync::Arc, time::Duration};
 
 bitfield! {
     /// Device Service Unit Control Register, DSU - CTRL

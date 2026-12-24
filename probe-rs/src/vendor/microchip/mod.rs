@@ -1,6 +1,7 @@
 //! Microchip vendor support.
 
-use std::{thread, time::Duration};
+use crate::platform::thread;
+use std::time::Duration;
 
 use bitfield::bitfield;
 use jep106::JEP106Code;

@@ -27,8 +27,8 @@ use crate::{
 
 use scroll::{BE, LE, Pread, Pwrite};
 
+use crate::platform::thread;
 use std::collections::BTreeSet;
-use std::thread;
 use std::{cmp::Ordering, sync::Arc, time::Duration};
 
 use constants::{JTagFrequencyToDivider, Mode, Status, SwdFrequencyToDelayCount, commands};

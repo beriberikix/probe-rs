@@ -1,5 +1,6 @@
 //! Debug sequences for Zynq-7000 series SoCs
 
+use crate::platform::Instant;
 use crate::{
     MemoryMappedRegister as _,
     architecture::arm::{
@@ -8,10 +9,7 @@ use crate::{
     },
 };
 use probe_rs_target::CoreType;
-use std::{
-    sync::Arc,
-    time::{Duration, Instant},
-};
+use std::{sync::Arc, time::Duration};
 
 const SLCR_UNLOCK: u64 = 0xF800_0008;
 const PSS_RST_CTRL: u64 = 0xF800_0200;
@@ -72,7 +70,7 @@ impl ArmDebugSequence for X7Z {
         // Ignore error here, they are expected for a reset.
         let _ = mem_ap.write_word_32(PSS_RST_CTRL, 1);
 
-        std::thread::sleep(Duration::from_millis(100));
+        crate::platform::thread::sleep(Duration::from_millis(100));
 
         // Poll for successful reset.
         let start = Instant::now();
@@ -88,7 +86,7 @@ impl ArmDebugSequence for X7Z {
                 }
                 _ => {
                     // Faults expected during reset. If they persist we'll time out.
-                    std::thread::sleep(Duration::from_millis(10));
+                    crate::platform::thread::sleep(Duration::from_millis(10));
                 }
             }
         }

@@ -15,6 +15,7 @@ use super::{
     },
 };
 use crate::core::{CommonCoreState, CoreDriver};
+use crate::platform::Instant;
 use crate::{
     Architecture, CoreInformation, CoreInterface, CoreRegister, CoreStatus, CoreType, Endian,
     HaltReason, InstructionSet, MemoryInterface,
@@ -33,11 +34,7 @@ use crate::{
     memory::{MemoryNotAlignedError, Operation, OperationKind, valid_32bit_address},
     semihosting::{SemihostingCommand, decode_semihosting_syscall},
 };
-use std::{
-    mem::size_of,
-    sync::Arc,
-    time::{Duration, Instant},
-};
+use std::{mem::size_of, sync::Arc, time::Duration};
 use zerocopy::{FromBytes, IntoBytes};
 
 /// The maximum amount of time to wait for the core to respond
@@ -698,7 +695,7 @@ pub(crate) fn wait_for_core_halted(
             return Err(ArmError::Timeout);
         }
         // Wait a bit before polling again.
-        std::thread::sleep(Duration::from_millis(1));
+        crate::platform::thread::sleep(Duration::from_millis(1));
     }
 
     Ok(())

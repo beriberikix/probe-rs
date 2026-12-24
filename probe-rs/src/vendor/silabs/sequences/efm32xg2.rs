@@ -1,11 +1,7 @@
 //! Sequences for Silicon Labs EFM32 Series 2 chips
 
-use std::{
-    fmt::Debug,
-    sync::Arc,
-    thread,
-    time::{Duration, Instant},
-};
+use crate::platform::{Instant, thread};
+use std::{fmt::Debug, sync::Arc, time::Duration};
 
 use probe_rs_target::Chip;
 

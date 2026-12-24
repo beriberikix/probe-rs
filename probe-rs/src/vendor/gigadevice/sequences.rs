@@ -1,10 +1,8 @@
 //! Debug and host-side flash sequences for GigaDevice GD32H7 targets.
 
+use crate::platform::{Instant, thread};
 use std::sync::Arc;
-use std::{
-    thread,
-    time::{Duration, Instant},
-};
+use std::time::Duration;
 
 use probe_rs_target::{CoreType, MemoryRegion};
 

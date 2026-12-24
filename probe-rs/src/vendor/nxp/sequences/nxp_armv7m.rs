@@ -1,12 +1,12 @@
 //! Sequences for NXP chips that use ARMv7-M cores.
 
+use crate::platform::{Instant, thread};
 use std::{
     sync::{
         Arc,
         atomic::{AtomicBool, Ordering},
     },
-    thread,
-    time::{Duration, Instant},
+    time::Duration,
 };
 
 use probe_rs_target::Chip;

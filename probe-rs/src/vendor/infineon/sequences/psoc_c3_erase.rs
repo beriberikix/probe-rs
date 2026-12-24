@@ -19,13 +19,14 @@
 //! in core registers and `lr` pointing at a breakpoint in RAM, so the core halts itself
 //! when the call returns.
 
+use crate::platform::Instant;
 use std::{
     ops::Range,
     sync::{
         Arc,
         atomic::{AtomicBool, Ordering},
     },
-    time::{Duration, Instant},
+    time::Duration,
 };
 
 use probe_rs_target::{Chip, MemoryRegion};

@@ -53,13 +53,13 @@
 //! only the M4 core, and the breakpoint halts it on its first instruction. A
 //! halt request is too late: measured, the M4 gets to its main loop first.
 
+use crate::platform::{Instant, thread};
 use std::{
     sync::{
         Arc,
         atomic::{AtomicBool, Ordering},
     },
-    thread,
-    time::{Duration, Instant},
+    time::Duration,
 };
 
 use probe_rs_target::{Chip, CoreType};

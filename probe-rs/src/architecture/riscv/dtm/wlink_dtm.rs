@@ -1,4 +1,5 @@
-use std::time::{Duration, Instant};
+use crate::platform::Instant;
+use std::time::Duration;
 
 use crate::architecture::riscv::communication_interface::{
     RiscvCommunicationInterface, RiscvDebugInterfaceState, RiscvError, RiscvInterfaceBuilder,
@@ -130,7 +131,7 @@ impl<'probe> WchLinkDtm<'probe> {
                 );
                 if address == 0x10 && value == 0x40000001 {
                     // needs additional sleep for a resume operation
-                    std::thread::sleep(Duration::from_millis(10));
+                    crate::platform::thread::sleep(Duration::from_millis(10));
                 }
                 response
             }

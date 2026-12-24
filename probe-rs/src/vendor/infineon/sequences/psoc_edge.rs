@@ -250,7 +250,7 @@ impl ArmDebugSequence for PsocEdge {
                 Ok(()) => tracing::warn!("PSOC Edge: XRES pulsed for SWD reconnect"),
                 Err(e) => tracing::debug!("PSOC Edge: XRES unavailable for SWD reconnect: {e}"),
             }
-            std::thread::sleep(std::time::Duration::from_millis(10));
+            crate::platform::thread::sleep(std::time::Duration::from_millis(10));
 
             tracing::debug!("PSOC Edge: SWD dormant connect phase 2 (1200ms)");
             if common::try_swd_dormant_connect(interface, std::time::Duration::from_millis(1200))? {
@@ -425,7 +425,7 @@ impl ArmDebugSequence for PsocEdge {
         }
 
         // Give secure boot time to re-run before continuing with the CM33 algorithm.
-        std::thread::sleep(std::time::Duration::from_millis(SECURE_BOOT_SETTLE_MS));
+        crate::platform::thread::sleep(std::time::Duration::from_millis(SECURE_BOOT_SETTLE_MS));
 
         // A system reset clears the CM55 AP enable, even if CM55 was never attached.
         self.cm55_enabled.store(false, Ordering::Relaxed);
@@ -445,7 +445,9 @@ impl ArmDebugSequence for PsocEdge {
             }
         }
         // The CM55 enable writes are posted, let the domain leave reset before IRAM2 is used.
-        std::thread::sleep(std::time::Duration::from_millis(POST_CM55_ENABLE_SETTLE_MS));
+        crate::platform::thread::sleep(std::time::Duration::from_millis(
+            POST_CM55_ENABLE_SETTLE_MS,
+        ));
 
         Ok(())
     }
@@ -689,7 +691,7 @@ impl PsocEdge {
         }
 
         // Otherwise the first scan runs while the TAP is still down and logs an error.
-        std::thread::sleep(std::time::Duration::from_millis(RESET_HANDSHAKE_MS));
+        crate::platform::thread::sleep(std::time::Duration::from_millis(RESET_HANDSHAKE_MS));
 
         let sys_ap = common::sys_ap(dp);
         let timeout =
@@ -957,7 +959,9 @@ impl PsocEdge {
             interface
                 .memory_interface(&self.cm33_ap)?
                 .write_word_32(address, value)?;
-            std::thread::sleep(std::time::Duration::from_millis(POST_CM55_ENABLE_SETTLE_MS));
+            crate::platform::thread::sleep(std::time::Duration::from_millis(
+                POST_CM55_ENABLE_SETTLE_MS,
+            ));
         }
         Ok(())
     }
@@ -1016,7 +1020,7 @@ impl PsocEdge {
                     break;
                 }
                 if attempt < MAX_RETRIES {
-                    std::thread::sleep(std::time::Duration::from_millis(1));
+                    crate::platform::thread::sleep(std::time::Duration::from_millis(1));
                 }
             }
         }
@@ -1095,7 +1099,7 @@ impl PsocEdge {
             if dhcsr.s_halt() {
                 break;
             }
-            std::thread::sleep(std::time::Duration::from_millis(1));
+            crate::platform::thread::sleep(std::time::Duration::from_millis(1));
         }
 
         if dhcsr.s_halt() {
@@ -1155,7 +1159,7 @@ impl PsocEdge {
                     halted = true;
                     break;
                 }
-                std::thread::sleep(std::time::Duration::from_millis(1));
+                crate::platform::thread::sleep(std::time::Duration::from_millis(1));
             }
             halted
         };

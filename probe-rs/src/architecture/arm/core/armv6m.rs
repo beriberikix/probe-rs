@@ -6,6 +6,7 @@ use super::{
     registers::cortex_m::*,
 };
 use crate::core::{CommonCoreState, CoreDriver};
+use crate::platform::Instant;
 use crate::{
     Architecture, BreakpointCause, CoreInformation, CoreInterface, CoreRegister, CoreStatus,
     CoreType, HaltReason, InstructionSet, MemoryInterface, MemoryMappedRegister,
@@ -15,11 +16,7 @@ use crate::{
     memory::{CoreMemoryInterface, valid_32bit_address},
 };
 use bitfield::bitfield;
-use std::{
-    mem::size_of,
-    sync::Arc,
-    time::{Duration, Instant},
-};
+use std::{mem::size_of, sync::Arc, time::Duration};
 
 bitfield! {
     /// Debug Halting Control and Status Register, DHCSR (see armv6-M Architecture Reference Manual C1.6.3)
@@ -490,7 +487,7 @@ impl<'probe> Armv6m<'probe> {
             }
             expect_halt = false;
             // Wait a bit before polling again.
-            std::thread::sleep(Duration::from_millis(1));
+            crate::platform::thread::sleep(Duration::from_millis(1));
         }
     }
 

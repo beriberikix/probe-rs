@@ -151,7 +151,7 @@ pub fn read_chip_info_from_rom_table(
             };
             let mut id = read_id();
             for attempt in 1..=10 {
-                std::thread::sleep(std::time::Duration::from_millis(10));
+                crate::platform::thread::sleep(std::time::Duration::from_millis(10));
                 let again = read_id();
                 if again == id {
                     break;

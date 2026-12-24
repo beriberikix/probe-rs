@@ -1,8 +1,6 @@
 //! Low level access to the Xtensa Debug Module (XDM).
-use std::{
-    fmt::Debug,
-    time::{Duration, Instant},
-};
+use crate::platform::Instant;
+use std::{fmt::Debug, time::Duration};
 
 use bitvec::{field::BitField, slice::BitSlice};
 
@@ -255,7 +253,7 @@ impl<'probe> Xdm<'probe> {
         self.pwr_write(PowerDevice::PowerControl, pwr_control.0)?;
 
         // Reset must be high for 10 CPU clocks.
-        std::thread::sleep(Duration::from_millis(1));
+        crate::platform::thread::sleep(Duration::from_millis(1));
 
         let mut pwr_control = PowerControl(0);
         pwr_control.set_debug_wakeup(true);

@@ -52,6 +52,14 @@ pub fn list_usb_devices() -> Result<impl Iterator<Item = nusb::DeviceInfo>, nusb
     Ok(devices.into_iter())
 }
 
+/// The bus ID and address of a device, which browsers don't report.
+pub(crate) fn usb_location(_device: &nusb::DeviceInfo) -> Option<(String, u8)> {
+    #[cfg(not(target_arch = "wasm32"))]
+    return Some((_device.bus_id().to_string(), _device.device_address()));
+    #[cfg(target_arch = "wasm32")]
+    None
+}
+
 /// Encode a usb serial number as a hex
 pub(crate) fn to_hex(s: &str) -> String {
     s.as_bytes().iter().fold(String::new(), |mut s, b| {

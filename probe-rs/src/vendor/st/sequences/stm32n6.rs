@@ -1,10 +1,8 @@
 //! Sequences for STM32N6 devices
 
+use crate::platform::Instant;
 use probe_rs_target::CoreType;
-use std::{
-    sync::Arc,
-    time::{Duration, Instant},
-};
+use std::{sync::Arc, time::Duration};
 
 use crate::{
     MemoryMappedRegister,

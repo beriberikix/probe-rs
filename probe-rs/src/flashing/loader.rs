@@ -1,3 +1,4 @@
+use crate::platform::Instant;
 use itertools::Itertools as _;
 use parking_lot::RwLock;
 use probe_rs_target::{
@@ -9,7 +10,7 @@ use std::cell::OnceCell;
 use std::io::{Read, Seek};
 use std::ops::Range;
 use std::sync::{Arc, LazyLock};
-use std::time::{Duration, Instant};
+use std::time::Duration;
 use yaml_serde::Value;
 
 use super::builder::FlashBuilder;

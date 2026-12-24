@@ -17,8 +17,8 @@
 //! - MOTIX™ TLE987x user manual, "Booting scheme"
 //! - MOTIX™ TLE988x/TLE989x user manual
 
+use crate::platform::thread;
 use std::sync::Arc;
-use std::thread;
 use std::time::Duration;
 
 use crate::architecture::arm::{

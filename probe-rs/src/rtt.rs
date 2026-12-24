@@ -51,11 +51,11 @@ pub use channel::*;
 use object::{Object as _, ObjectSymbol as _};
 
 use crate::Session;
+use crate::platform::Instant;
+use crate::platform::thread;
 use crate::{Core, MemoryInterface, Target, config::MemoryRegion};
 use std::ops::Range;
-use std::thread;
 use std::time::Duration;
-use std::time::Instant;
 use zerocopy::{FromBytes, IntoBytes};
 
 /// Extract the RTT control block from a raw file, usually an ELF file.

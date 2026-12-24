@@ -81,6 +81,7 @@ mod memory;
 mod memory_port;
 #[cfg(feature = "object")]
 pub mod meta;
+mod platform;
 pub mod probe;
 pub mod rtt;
 pub mod semihosting;

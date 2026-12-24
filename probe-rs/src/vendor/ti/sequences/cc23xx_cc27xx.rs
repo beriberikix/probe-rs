@@ -1,8 +1,8 @@
 //! Sequences for CC23xx/CC27xx devices.
+use crate::platform::thread;
 use std::ops::{DerefMut, Range};
 use std::sync::atomic::{AtomicBool, AtomicU8, Ordering};
 use std::sync::{Arc, Mutex};
-use std::thread;
 use std::time::Duration;
 
 use super::saci;

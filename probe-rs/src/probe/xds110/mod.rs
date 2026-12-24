@@ -569,7 +569,7 @@ impl DebugProbe for Xds110 {
 
     fn target_reset(&mut self) -> Result<(), DebugProbeError> {
         self.target_reset_assert()?;
-        std::thread::sleep(Duration::from_millis(10));
+        crate::platform::thread::sleep(Duration::from_millis(10));
         self.target_reset_deassert()
     }
 

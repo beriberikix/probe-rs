@@ -1,7 +1,8 @@
 //! Sequences for AM261x devices.
 
+use crate::platform::Instant;
 use std::sync::Arc;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 use crate::architecture::arm::sequences::ArmDebugSequence;
 use crate::{Error, MemoryInterface, Session};

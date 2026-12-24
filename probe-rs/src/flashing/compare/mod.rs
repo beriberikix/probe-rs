@@ -12,10 +12,10 @@ mod signature;
 
 pub use context::CompareContext;
 
+use crate::platform::Instant;
 use std::fmt::Debug;
 use std::ops::Range;
 use std::sync::Arc;
-use std::time::Instant;
 
 use cmsis_verify::CmsisVerifyCompare;
 use read_back::ReadBackCore;

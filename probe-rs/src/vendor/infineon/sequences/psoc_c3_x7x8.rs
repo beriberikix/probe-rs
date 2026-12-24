@@ -23,7 +23,8 @@
 //! access. The idempotency check in `PpcaController::acquire` makes repeated calls safe:
 //! cold-start initialisation runs once; subsequent accesses are no-ops.
 
-use std::{sync::Arc, thread, time::Duration};
+use crate::platform::thread;
+use std::{sync::Arc, time::Duration};
 
 use bitfield::bitfield;
 use probe_rs_target::Chip;

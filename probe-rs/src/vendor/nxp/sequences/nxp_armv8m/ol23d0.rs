@@ -1,8 +1,5 @@
-use std::{
-    sync::Arc,
-    thread,
-    time::{Duration, Instant},
-};
+use crate::platform::{Instant, thread};
+use std::{sync::Arc, time::Duration};
 
 use probe_rs_target::CoreType;
 

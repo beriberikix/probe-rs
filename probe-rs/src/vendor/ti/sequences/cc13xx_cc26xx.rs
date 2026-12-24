@@ -75,7 +75,7 @@ impl ArmDebugSequence for CC13xxCC26xx {
         probe.flush().ok();
 
         // Wait for the system to reset
-        std::thread::sleep(Duration::from_millis(1));
+        crate::platform::thread::sleep(Duration::from_millis(1));
 
         // Re-initializing the core(s) is on us.
         let ap = probe.fully_qualified_address();

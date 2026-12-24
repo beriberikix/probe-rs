@@ -6,7 +6,8 @@
 //! `SDeviceEn`). This module holds the register definitions and helpers common to
 //! all of them so they are defined once.
 
-use std::{thread, time::Duration};
+use crate::platform::thread;
+use std::time::Duration;
 
 use bitfield::bitfield;
 

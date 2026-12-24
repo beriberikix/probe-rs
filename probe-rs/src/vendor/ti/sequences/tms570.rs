@@ -15,10 +15,11 @@ use crate::architecture::arm::dp::{DebugPortError, DpAddress};
 use crate::architecture::arm::memory::ArmMemoryInterface;
 use crate::architecture::arm::sequences::{ArmDebugSequence, ArmDebugSequenceError};
 use crate::architecture::arm::{ArmError, Pins, traits::DebugPortWire};
+use crate::platform::Instant;
 use crate::probe::WireProtocol;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 /// The TMS570 is at index 0 in the TAP chain
 const TMS570_TAP_INDEX: u8 = 0;
@@ -189,7 +190,7 @@ fn clear_ecc_memory(core: &mut TemporaryCore) -> Result<(), ArmError> {
             );
             return Err(ArmError::Timeout);
         }
-        std::thread::sleep(Duration::from_millis(1));
+        crate::platform::thread::sleep(Duration::from_millis(1));
     }
     tracing::trace!("Memory cleared after {} ms", start.elapsed().as_millis());
     core.write_word_32(MINITGCR, 0x5)?;

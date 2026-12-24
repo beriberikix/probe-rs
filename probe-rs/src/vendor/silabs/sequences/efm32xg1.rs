@@ -14,11 +14,8 @@
 //! ARMv7-M (FPB rev 0/1), so we reuse the rev-aware encoders from
 //! [`crate::architecture::arm::core::armv7m`] rather than the ARMv8-M format.
 
-use std::{
-    sync::Arc,
-    thread,
-    time::{Duration, Instant},
-};
+use crate::platform::{Instant, thread};
+use std::{sync::Arc, time::Duration};
 
 use probe_rs_target::{Chip, CoreType};
 

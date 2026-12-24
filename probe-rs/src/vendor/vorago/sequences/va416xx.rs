@@ -1,5 +1,6 @@
 //! Support for the Vorago VA416xx device family.
-use std::{sync::Arc, thread, time::Duration};
+use crate::platform::thread;
+use std::{sync::Arc, time::Duration};
 
 use probe_rs_target::CoreType;
 

@@ -69,7 +69,7 @@ impl ArmDebugSequence for Sf32lb52 {
 
         let _ = interface.write_word_32(Aircr::get_mmio_address(), aircr.into());
 
-        std::thread::sleep(std::time::Duration::from_millis(500));
+        crate::platform::thread::sleep(std::time::Duration::from_millis(500));
         interface.update_core_status(crate::CoreStatus::Unknown);
 
         Ok(())

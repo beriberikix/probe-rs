@@ -1393,7 +1393,7 @@ impl<'state> RiscvCommunicationInterface<'state> {
                 return Err(RiscvError::Timeout);
             }
             // Wait a bit before polling again.
-            std::thread::sleep(Duration::from_millis(1));
+            crate::platform::thread::sleep(Duration::from_millis(1));
         }
 
         Ok(())
@@ -2794,7 +2794,7 @@ impl<'state> RiscvCommunicationInterface<'state> {
             if !sbcs.sbbusy() {
                 return Ok(sbcs);
             }
-            std::thread::sleep(Duration::from_millis(1));
+            crate::platform::thread::sleep(Duration::from_millis(1));
             sbcs = self.read_dm_register::<Sbcs>()?;
         }
     }
@@ -3714,7 +3714,7 @@ impl<'state> RiscvCommunicationInterface<'state> {
             if start.elapsed() >= timeout {
                 return Err(RiscvError::RequestNotAcknowledged);
             }
-            std::thread::sleep(Duration::from_millis(1));
+            crate::platform::thread::sleep(Duration::from_millis(1));
         }
     }
 
@@ -3772,7 +3772,7 @@ impl<'state> RiscvCommunicationInterface<'state> {
                 if start.elapsed() > timeout {
                     return Err(RiscvError::RequestNotAcknowledged);
                 }
-                std::thread::sleep(Duration::from_millis(1));
+                crate::platform::thread::sleep(Duration::from_millis(1));
                 continue;
             }
 
@@ -3787,7 +3787,7 @@ impl<'state> RiscvCommunicationInterface<'state> {
             // Request the halt again. `dmcontrol` must no longer assert a reset here, or the
             // hart returns to reset on every iteration and never reports itself as halted.
             self.write_dm_register(dmcontrol)?;
-            std::thread::sleep(Duration::from_millis(1));
+            crate::platform::thread::sleep(Duration::from_millis(1));
         }
 
         // clear the reset request

@@ -58,7 +58,7 @@ impl RiscvDebugSequence for Bl70x {
             interface.write_word_32(0x4000_0018, resets)?;
             // Reset can interrupt the program-buffer store's completion handshake.
             let reset_result = interface.write_word_32(0x4000_0018, resets | 6);
-            std::thread::sleep(Duration::from_millis(2));
+            crate::platform::thread::sleep(Duration::from_millis(2));
             interface.enter_debug_mode()?;
             interface.halt(timeout)?;
             let pc = interface.read_csr_progbuf(0x7b1)?;

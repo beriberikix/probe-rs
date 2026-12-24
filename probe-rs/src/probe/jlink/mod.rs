@@ -10,9 +10,10 @@ mod interface;
 mod speed;
 pub mod swo;
 
+use crate::platform::Instant;
 use std::fmt;
 use std::sync::Arc;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 use bitvec::prelude::*;
 
@@ -1365,7 +1366,7 @@ impl BitbangSwd for JLink {
                 }
             }
 
-            std::thread::sleep(wait);
+            crate::platform::thread::sleep(wait);
             Ok(())
         }
     }
@@ -1449,7 +1450,7 @@ impl SwoAccess for JLink {
             if start.elapsed() > timeout {
                 break;
             }
-            std::thread::sleep(poll_interval);
+            crate::platform::thread::sleep(poll_interval);
         }
         Ok(bytes)
     }

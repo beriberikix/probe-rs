@@ -6,7 +6,7 @@
 //! the firmware still clocks a data phase, which leaves the port in protocol error, so
 //! every WAIT or FAULT is followed by a line reset. Overrun detection stays off.
 
-use std::thread::sleep;
+use crate::platform::thread::sleep;
 use std::time::Duration;
 
 use crate::architecture::arm::dp::{Abort, Ctrl};

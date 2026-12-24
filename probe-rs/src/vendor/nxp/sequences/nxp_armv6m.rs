@@ -5,8 +5,9 @@ use crate::architecture::arm::armv6m::{Aircr, Demcr, Dhcsr};
 use crate::architecture::arm::memory::ArmMemoryInterface;
 use crate::architecture::arm::sequences::ArmDebugSequence;
 use crate::core::MemoryMappedRegister;
+use crate::platform::Instant;
 use std::sync::Arc;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 /// The sequence handle for the LPC80x family.
 #[derive(Debug)]

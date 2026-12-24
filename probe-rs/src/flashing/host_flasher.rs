@@ -3,8 +3,8 @@
 //! This module provides flash programming via the host PC using debug interface
 //! commands, rather than loading a flash algorithm into target RAM.
 
+use crate::platform::Instant;
 use std::sync::Arc;
-use std::time::Instant;
 
 use probe_rs_target::{FlashProperties, NvmRegion, RawFlashAlgorithm, SectorDescription};
 

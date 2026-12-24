@@ -214,6 +214,8 @@ impl UsbSelector {
             )
         }
 
+        // Browsers don't say where a device is connected.
+        #[cfg(not(target_arch = "wasm32"))]
         if let Some((bus_id, device_address)) = &self.usb_location
             && (bus_id.as_str(), *device_address) != (info.bus_id(), info.device_address())
         {

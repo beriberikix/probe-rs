@@ -4,9 +4,10 @@
 //! functions for communicating with the ROM SACI handler via the SEC-AP.
 //! All transport functions are stateless free functions; callers supply the
 //! DapAccess interface on every call.
+use crate::platform::Instant;
+use crate::platform::thread;
 use bitfield::bitfield;
-use std::thread;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 use crate::architecture::arm::{ArmDebugInterface, DapAccess};
 use crate::architecture::arm::{ArmError, FullyQualifiedApAddress};

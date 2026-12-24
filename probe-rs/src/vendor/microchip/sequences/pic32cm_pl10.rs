@@ -10,6 +10,7 @@
 //! The sequences here follow the MPLAB programming scripts in the Microchip PIC32CM PL10 device
 //! family pack, which differ from the CMSIS sequences in the same pack.
 
+use crate::platform::{Instant, thread};
 use crate::{
     MemoryMappedRegister, Permissions,
     architecture::arm::{
@@ -33,8 +34,7 @@ use std::{
         Arc,
         atomic::{AtomicBool, Ordering},
     },
-    thread,
-    time::{Duration, Instant},
+    time::Duration,
 };
 
 /// DSU Status A register.

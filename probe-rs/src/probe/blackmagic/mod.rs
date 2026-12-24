@@ -1596,7 +1596,7 @@ impl ProbeFactory for BlackMagicProbeFactory {
                 DebugProbeError::ProbeCouldNotBeCreated(ProbeCreationError::CouldNotOpen)
             })?;
             // A delay appears necessary to allow the BMP to recognize the DTR signal.
-            std::thread::sleep(Duration::from_millis(250));
+            crate::platform::thread::sleep(Duration::from_millis(250));
             let reader = port;
             let writer = reader.try_clone().map_err(|_| {
                 DebugProbeError::ProbeCouldNotBeCreated(ProbeCreationError::CouldNotOpen)

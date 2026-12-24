@@ -3,7 +3,8 @@
 //! The protocol is mostly undocumented, and is changing between firmware versions.
 //! For more details see: <https://github.com/ch32-rs/wlink>
 
-use std::{fmt, thread, time::Duration};
+use crate::platform::thread;
+use std::{fmt, time::Duration};
 
 use nusb::DeviceInfo;
 

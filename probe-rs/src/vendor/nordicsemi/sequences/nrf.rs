@@ -1,5 +1,6 @@
 //! Sequences for the nRF devices.
 
+use crate::platform::Instant;
 use crate::{
     architecture::arm::{
         ApAddress, ArmDebugInterface, ArmError, FullyQualifiedApAddress,
@@ -14,11 +15,7 @@ use crate::{
     core::MemoryMappedRegister,
     session::MissingPermissions,
 };
-use std::{
-    fmt::Debug,
-    sync::Arc,
-    time::{Duration, Instant},
-};
+use std::{fmt::Debug, sync::Arc, time::Duration};
 
 pub trait Nrf: Sync + Send + Debug {
     /// Returns the ahb_ap and ctrl_ap of every core
@@ -129,7 +126,7 @@ impl<T: ArmMemoryInterface + ?Sized> NetworkForceoffInterface for T {
     }
 
     fn sleep_forceoff(&mut self, duration: Duration) {
-        std::thread::sleep(duration);
+        crate::platform::thread::sleep(duration);
     }
 }
 
@@ -154,7 +151,7 @@ fn erase_all(
 
         arm_interface.write_raw_ap_register(ap_address, RESET, 1)?;
         arm_interface.write_raw_ap_register(ap_address, RESET, 0)?;
-        std::thread::sleep(std::time::Duration::from_millis(20));
+        crate::platform::thread::sleep(std::time::Duration::from_millis(20));
 
         tracing::debug!("Soft reset complete");
     }
@@ -279,7 +276,7 @@ fn wait_for_network_core_halted(interface: &mut dyn ArmMemoryInterface) -> Resul
             return Err(ArmError::Timeout);
         }
 
-        std::thread::sleep(Duration::from_millis(1));
+        crate::platform::thread::sleep(Duration::from_millis(1));
     }
 }
 
@@ -314,7 +311,7 @@ pub(super) fn wait_for_core_accessible<T: Nrf + ?Sized>(
             return Ok(false);
         }
 
-        std::thread::sleep(Duration::from_millis(1));
+        crate::platform::thread::sleep(Duration::from_millis(1));
     }
 }
 

@@ -1,6 +1,7 @@
 //! All the interface bits for RISC-V.
 
 use crate::core::{CommonCoreState, CoreDriver};
+use crate::platform::Instant;
 use crate::{
     CoreInterface, CoreRegister, CoreStatus, CoreType, Error, HaltReason, InstructionSet,
     MemoryInterface, MemoryMappedRegister, Xlen,
@@ -21,11 +22,7 @@ use registers::{
     RISCV_WITH_FP_CORE_REGISTERS, SP,
 };
 use registers64::{FP64, PC64, RA64, RISCV64_CORE_REGISTERS, RISCV64_WITH_FP_CORE_REGISTERS, SP64};
-use std::{
-    marker::PhantomData,
-    sync::Arc,
-    time::{Duration, Instant},
-};
+use std::{marker::PhantomData, sync::Arc, time::Duration};
 
 #[macro_use]
 pub mod registers;

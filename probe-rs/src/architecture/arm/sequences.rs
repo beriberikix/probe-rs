@@ -1,12 +1,7 @@
 //! Debug sequences to operate special requirements ARM targets.
 
-use std::{
-    error::Error,
-    fmt::Debug,
-    sync::Arc,
-    thread,
-    time::{Duration, Instant},
-};
+use crate::platform::{Instant, thread};
+use std::{error::Error, fmt::Debug, sync::Arc, time::Duration};
 
 use probe_rs_target::{CoreType, MemoryRegion};
 
@@ -1070,7 +1065,7 @@ pub trait ArmDebugSequence: Send + Sync + Debug {
             }
 
             // Be nice - checking at intervals is plenty
-            std::thread::sleep(RESET_RECOVERY_RETRY_INTERVAL);
+            crate::platform::thread::sleep(RESET_RECOVERY_RETRY_INTERVAL);
 
             // A multidrop debug port that was reset is dormant, and ignores line resets.
             if matches!(dp, DpAddress::Multidrop(_)) {
